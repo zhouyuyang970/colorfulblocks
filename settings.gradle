@@ -1,10 +1,12 @@
 pluginManagement {
-	repositories {
-		maven {
-			name = 'Fabric'
-			url = 'https://maven.fabricmc.net/'
-		}
-		mavenCentral()
-		gradlePluginPortal()
-	}
+    repositories {
+        mavenLocal()
+        // 修正路径：使用 settings.rootDir 替代 project.rootDir
+        flatDir { dirs "${settings.rootDir}/libs" } 
+        maven { url "https://maven.fabricmc.net" }
+        maven { url "https://maven.aliyun.com/repository/public" }
+        gradlePluginPortal()
+    }
 }
+
+rootProject.name = "colorfulblocks"
